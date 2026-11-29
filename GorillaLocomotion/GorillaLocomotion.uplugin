@@ -1,0 +1,27 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "Gorilla Locomotion (Unreal port by Polar)",
+	"Description": "Arm-based VR locomotion (the Gorilla Tag movement system) ported from the open-source Unity GorillaLocomotion to Unreal Engine 5. Unreal port by Polar (@lmaopolar). Original Unity code (c) 2021 Another Axiom, MIT License.",
+	"Category": "Virtual Reality",
+	"CreatedBy": "Polar (@lmaopolar)",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "GorillaLocomotion",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "OpenXR", "Enabled": true }
+	]
+}

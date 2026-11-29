@@ -1,0 +1,3 @@
+Gorilla Locomotion for Unreal Engine
+Unreal Engine port: Polar (@lmaopolar)
+Original Unity GorillaLocomotion: Another Axiom (MIT License, 2021)
