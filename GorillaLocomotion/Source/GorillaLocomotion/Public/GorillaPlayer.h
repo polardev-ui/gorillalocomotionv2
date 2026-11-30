@@ -53,6 +53,30 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Gorilla|Components")
 	TObjectPtr<UStaticMeshComponent> RightHandFollower;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Gorilla|Rig")
+	TObjectPtr<USkeletalMeshComponent> BodyMesh;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Gorilla|Rig")
+	TObjectPtr<UStaticMeshComponent> LeftHandMesh;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Gorilla|Rig")
+	TObjectPtr<UStaticMeshComponent> RightHandMesh;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gorilla|Rig")
+	bool bHideHandSpheresWhenMeshSet = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gorilla|Rig")
+	FVector BodyMeshOffset = FVector::ZeroVector;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gorilla|Rig")
+	FRotator BodyMeshRotationOffset = FRotator::ZeroRotator;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gorilla|Rig")
+	FRotator LeftHandMeshRotationOffset = FRotator::ZeroRotator;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gorilla|Rig")
+	FRotator RightHandMeshRotationOffset = FRotator::ZeroRotator;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Gorilla|Locomotion", meta = (ClampMin = "1"))
 	int32 VelocityHistorySize = 8;
 
@@ -152,10 +176,26 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Gorilla")
 	FVector GetAverageVelocity() const { return DenormalizedVelocityAverage; }
 
+	UFUNCTION(BlueprintPure, Category = "Gorilla|Rig")
+	FVector GetLeftHandWorldPosition() const { return LastLeftHandPosition; }
+
+	UFUNCTION(BlueprintPure, Category = "Gorilla|Rig")
+	FVector GetRightHandWorldPosition() const { return LastRightHandPosition; }
+
+	UFUNCTION(BlueprintPure, Category = "Gorilla|Rig")
+	FRotator GetLeftHandWorldRotation() const { return LeftController ? LeftController->GetComponentRotation() : FRotator::ZeroRotator; }
+
+	UFUNCTION(BlueprintPure, Category = "Gorilla|Rig")
+	FRotator GetRightHandWorldRotation() const { return RightController ? RightController->GetComponentRotation() : FRotator::ZeroRotator; }
+
+	UFUNCTION(BlueprintPure, Category = "Gorilla|Rig")
+	FTransform GetHeadWorldTransform() const { return HeadCamera ? HeadCamera->GetComponentTransform() : FTransform::Identity; }
+
 	UFUNCTION(BlueprintPure, Category = "Gorilla", meta = (WorldContext = "WorldContextObject"))
 	static AGorillaPlayer* GetGorillaPlayer(const UObject* WorldContextObject);
 
 private:
+	void UpdateRigMeshes();
 	void UpdateLocomotion(float DeltaTime);
 	void StepRigidBody(float DeltaTime);
 	void IntegrateBody(float DeltaTime);

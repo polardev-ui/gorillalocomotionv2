@@ -1,15 +1,15 @@
-# Gorilla Locomotion for Unreal Engine — by Polar (@lmaopolar)
+# Gorilla Locomotion V2 for Unreal Engine — by Polar (@lmaopolar)
 
-**Unreal Engine 5 port by Polar ([@lmaopolar](https://x.com/lmaopolar)).**
+**Unreal Engine 5 port by Polar ([@lmaopolar](https://x.com/qwertypolar)).**
 Arm-based VR movement (the Gorilla Tag locomotion): push off the ground and walls with your hands to run, climb and jump.
 
-Ported from the open-source Unity [GorillaLocomotion](https://github.com/Another-Axiom/GorillaLocomotion) by Another Axiom (MIT). Both copyright notices are kept in [LICENSE](LICENSE). Please keep the credit to Polar (@lmaopolar) when you share or use this.
+Ported from the open-source Unity [GorillaLocomotion](https://github.com/Another-Axiom/GorillaLocomotion) by Another Axiom (MIT). Both copyright notices are kept in [LICENSE](LICENSE). Please keep the credit to me, Polar (@lmaopolar), when you share or use this.
 
 ## What's included
 
 | Unity (original) | Unreal (this plugin) |
 |---|---|
-| `GorillaLocomotion.Player` | `AGorillaPlayer` pawn — complete VR rig plus the locomotion |
+| `GorillaLocomotion.Player` | `AGorillaPlayer` pawn, complete VR rig plus the locomotion |
 | `GorillaLocomotion.Surface` | `UGorillaSurfaceComponent` (`SlipPercentage`) |
 | `Rigidbody` on GorillaPlayer | Built-in velocity, gravity and head/body collision step |
 | XR Rig + controllers | Camera locked to the HMD, `MotionController` Left/Right, floor tracking origin |

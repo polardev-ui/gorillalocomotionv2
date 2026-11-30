@@ -5,6 +5,7 @@
 #include "Components/SphereComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
@@ -74,6 +75,23 @@ AGorillaPlayer::AGorillaPlayer()
 		{
 			Hand->SetStaticMesh(SphereMesh.Object);
 		}
+	}
+
+	BodyMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("BodyMesh"));
+	BodyMesh->SetupAttachment(HeadCamera);
+	BodyMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	BodyMesh->SetGenerateOverlapEvents(false);
+	BodyMesh->bOwnerNoSee = true;
+
+	LeftHandMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("LeftHandMesh"));
+	RightHandMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("RightHandMesh"));
+	for (UStaticMeshComponent* HandMesh : TArray<UStaticMeshComponent*>{ LeftHandMesh.Get(), RightHandMesh.Get() })
+	{
+		HandMesh->SetupAttachment(VROrigin);
+		HandMesh->SetUsingAbsoluteLocation(true);
+		HandMesh->SetUsingAbsoluteRotation(true);
+		HandMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		HandMesh->SetGenerateOverlapEvents(false);
 	}
 }
 
@@ -211,6 +229,31 @@ void AGorillaPlayer::UpdateBodyCollider()
 	BodyCollider->SetWorldLocationAndRotation(HeadPosition() + Yaw.RotateVector(BodyOffsetFromHead), Yaw);
 }
 
+void AGorillaPlayer::UpdateRigMeshes()
+{
+	const bool bHasHandMesh = (LeftHandMesh && LeftHandMesh->GetStaticMesh() != nullptr) || (RightHandMesh && RightHandMesh->GetStaticMesh() != nullptr);
+	if (bHideHandSpheresWhenMeshSet)
+	{
+		LeftHandFollower->SetVisibility(!bHasHandMesh);
+		RightHandFollower->SetVisibility(!bHasHandMesh);
+	}
+
+	if (LeftHandMesh && LeftHandMesh->GetStaticMesh())
+	{
+		LeftHandMesh->SetWorldLocationAndRotation(LastLeftHandPosition, LeftController->GetComponentQuat() * LeftHandMeshRotationOffset.Quaternion());
+	}
+	if (RightHandMesh && RightHandMesh->GetStaticMesh())
+	{
+		RightHandMesh->SetWorldLocationAndRotation(LastRightHandPosition, RightController->GetComponentQuat() * RightHandMeshRotationOffset.Quaternion());
+	}
+
+	if (BodyMesh && BodyMesh->GetSkeletalMeshAsset())
+	{
+		const FRotator Yaw(0.0f, HeadCamera->GetComponentRotation().Yaw, 0.0f);
+		BodyMesh->SetWorldLocationAndRotation(HeadPosition() + Yaw.RotateVector(BodyMeshOffset), Yaw.Quaternion() * BodyMeshRotationOffset.Quaternion());
+	}
+}
+
 void AGorillaPlayer::UpdateLocomotion(float DeltaTime)
 {
 	bool bLeftHandColliding = false;
@@ -329,6 +372,8 @@ void AGorillaPlayer::UpdateLocomotion(float DeltaTime)
 	RightHandFollower->SetWorldLocation(LastRightHandPosition);
 	LeftHandFollower->SetWorldRotation(LeftController->GetComponentQuat());
 	RightHandFollower->SetWorldRotation(RightController->GetComponentQuat());
+
+	UpdateRigMeshes();
 
 	const bool bLeftStarted = bLeftHandColliding && !bWasLeftHandTouching;
 	const bool bRightStarted = bRightHandColliding && !bWasRightHandTouching;
